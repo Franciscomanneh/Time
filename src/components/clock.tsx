@@ -116,6 +116,7 @@ export function Clock() {
 
   if (!isClient) {
     return (
+      <div className="space-y-8">
         <Card className="w-full max-w-2xl text-center shadow-2xl border-2">
             <CardContent className="p-8 md:p-12">
                 <Skeleton className="h-20 md:h-28 w-4/5 mx-auto" />
@@ -133,13 +134,26 @@ export function Clock() {
                 </div>
             </CardFooter>
         </Card>
+        <Card className="w-full max-w-2xl text-center shadow-2xl border-2">
+            <CardHeader>
+                <CardTitle><Skeleton className="h-7 w-2/5 mx-auto" /></CardTitle>
+            </CardHeader>
+            <CardContent className="p-8 md:p-12">
+                <Skeleton className="h-12 w-3/5 mx-auto" />
+            </CardContent>
+            <CardFooter className="flex justify-center space-x-4 p-6 bg-muted/50">
+                <Skeleton className="h-10 w-24" />
+                <Skeleton className="h-10 w-24" />
+            </CardFooter>
+        </Card>
+      </div>
     )
   }
 
   const { hoursStr, minutes, seconds, ampm } = formatTime(time);
 
   return (
-    <>
+    <div className="space-y-8">
       <Card className="w-full max-w-2xl text-center shadow-2xl border-2">
         <CardContent className="p-8 md:p-12">
           <div key={seconds} className="time-digit-animation flex items-baseline justify-center tabular-nums text-6xl md:text-8xl font-bold tracking-tight text-primary">
@@ -203,6 +217,6 @@ export function Clock() {
           </Button>
         </CardFooter>
       </Card>
-    </>
+    </div>
   )
 }
