@@ -139,30 +139,30 @@ export function Clock() {
   const { hoursStr, minutes, seconds, ampm } = formatTime(time);
 
   return (
-    <div className="space-y-8">
-    <Card className="w-full max-w-2xl text-center shadow-2xl border-2">
-      <CardContent className="p-8 md:p-12">
-        <div key={seconds} className="time-digit-animation flex items-baseline justify-center tabular-nums text-6xl md:text-8xl font-bold tracking-tight text-primary">
-            <span>{hoursStr}:{minutes}:{seconds}</span>
-            {!is24Hour && <span className="text-3xl md:text-4xl font-semibold ml-3">{ampm}</span>}
-        </div>
-        <p className="text-lg md:text-2xl text-muted-foreground mt-4">
-          {formatDate(time)}
-        </p>
-      </CardContent>
-      <CardFooter className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8 p-6 bg-muted/50">
-        <div className="flex items-center space-x-2">
-            <Switch
-                id="time-format-switch"
-                checked={is24Hour}
-                onCheckedChange={setIs24Hour}
-            />
-            <Label htmlFor="time-format-switch">24-Hour Format</Label>
-        </div>
-        <ThemeToggle />
-      </CardFooter>
-    </Card>
-     <Card className="w-full max-w-2xl text-center shadow-2xl border-2">
+    <>
+      <Card className="w-full max-w-2xl text-center shadow-2xl border-2">
+        <CardContent className="p-8 md:p-12">
+          <div key={seconds} className="time-digit-animation flex items-baseline justify-center tabular-nums text-6xl md:text-8xl font-bold tracking-tight text-primary">
+              <span>{hoursStr}:{minutes}:{seconds}</span>
+              {!is24Hour && <span className="text-3xl md:text-4xl font-semibold ml-3">{ampm}</span>}
+          </div>
+          <p className="text-lg md:text-2xl text-muted-foreground mt-4">
+            {formatDate(time)}
+          </p>
+        </CardContent>
+        <CardFooter className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8 p-6 bg-muted/50">
+          <div className="flex items-center space-x-2">
+              <Switch
+                  id="time-format-switch"
+                  checked={is24Hour}
+                  onCheckedChange={setIs24Hour}
+              />
+              <Label htmlFor="time-format-switch">24-Hour Format</Label>
+          </div>
+          <ThemeToggle />
+        </CardFooter>
+      </Card>
+      <Card className="w-full max-w-2xl text-center shadow-2xl border-2">
         <CardHeader>
           <CardTitle>Countdown Timer</CardTitle>
         </CardHeader>
@@ -203,6 +203,6 @@ export function Clock() {
           </Button>
         </CardFooter>
       </Card>
-    </div>
+    </>
   )
 }
